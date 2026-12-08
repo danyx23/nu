@@ -2,7 +2,8 @@ use envtools.nu "pathenv add"
 
 # pathenv add "/Users/daniel/Library/Application Support/carapace/bin"
 
-let carapace_completer = {|spans: list<string>|
+let carapace_completer = {|place|
+  let spans = $place.command
   # If the current command is an alias, complete against the first word of its expansion.
   let expanded_alias = (
     scope aliases
